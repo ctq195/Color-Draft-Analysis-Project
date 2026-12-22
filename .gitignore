@@ -1,0 +1,10 @@
+.local/
+.venv/
+*.log
+__pycache__/
+彩稿/
+*.pdf
+*.docx
+*.drawio
+node_modules/
+.env
