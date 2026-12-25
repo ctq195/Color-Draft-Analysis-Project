@@ -1,0 +1,120 @@
+{
+  "dispatch": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "A1",
+    "owner": "A",
+    "attempt": 1,
+    "total": 1,
+    "method": "text",
+    "inputs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "context": [
+      {
+        "id": "E1",
+        "page": 1,
+        "region": "标题与结构",
+        "text": "SIM-H1 / DEMO CAP / baseball cap / flat visor / buckle / cotton band. 两个配色，一处标，三行料。",
+        "method": "text"
+      },
+      {
+        "id": "E2",
+        "page": 2,
+        "region": "左表",
+        "text": "青组 Crown Teal Z001 / Visor Sand Z002 / Logo Snow Z003",
+        "method": "text"
+      },
+      {
+        "id": "E3",
+        "page": 2,
+        "region": "右表",
+        "text": "灰组 Crown Gray Z004 / Visor Ink Z005 / Logo Snow Z003",
+        "method": "text"
+      },
+      {
+        "id": "E4",
+        "page": 3,
+        "region": "前片引线",
+        "text": "front G01 flat embroidery Snow Z003 W 81,28 mm H 1 1/4 in",
+        "method": "text"
+      },
+      {
+        "id": "E5",
+        "page": 4,
+        "region": "物料表",
+        "text": "M1 cotton twill / M2 cotton band / M3 buckle",
+        "method": "text"
+      }
+    ],
+    "supersedes": null,
+    "part": 1,
+    "scope": "A 跟单负责路由，B 配色负责部位与色号，C 图案负责工艺和尺寸，D 物料负责结构及 BOM，Q 质检负责交叉核对。当前任务仅按内联页索引取证。先核 header.pages 每页有摘要，再按内容将同页分配给一个或多个岗位。plan 仅含 B、C、D 三键，值为非空无重复正整数页码数组。refs 覆盖所有授权页，禁止推测未见页。"
+  },
+  "receipt": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "A1",
+    "owner": "A",
+    "attempt": 1,
+    "total": 1,
+    "part": 1,
+    "status": "done",
+    "output": {
+      "itemNumber": "SIM-H1",
+      "styleName": "DEMO CAP",
+      "plan": {
+        "B": [
+          2
+        ],
+        "C": [
+          3
+        ],
+        "D": [
+          1,
+          4
+        ]
+      },
+      "refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "rules": [
+        "K1-01"
+      ]
+    },
+    "issues": [],
+    "finalDecision": "REVIEW",
+    "nextActionForHuman": "等待汇总后对照",
+    "end": true
+  }
+}

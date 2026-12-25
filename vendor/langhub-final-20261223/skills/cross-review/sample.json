@@ -1,0 +1,311 @@
+{
+  "dispatch": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "Q1",
+    "owner": "Q",
+    "attempt": 1,
+    "total": 1,
+    "method": "text",
+    "inputs": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "context": [
+      [
+        {
+          "itemNumber": "SIM-H1",
+          "styleName": "DEMO CAP",
+          "plan": {
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ],
+            "D": [
+              1,
+              4
+            ]
+          },
+          "refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "rules": [
+            "K1-01"
+          ]
+        }
+      ],
+      [
+        {
+          "groups": [
+            {
+              "name": "青组",
+              "rows": [
+                {
+                  "part": "Crown",
+                  "position": "Crown",
+                  "colorName": "Teal",
+                  "colorCode": "Z001",
+                  "refs": [
+                    "E2"
+                  ]
+                },
+                {
+                  "part": "Visor",
+                  "position": "Visor",
+                  "colorName": "Ink",
+                  "colorCode": "Z005",
+                  "refs": [
+                    "E2"
+                  ]
+                },
+                {
+                  "part": "Logo",
+                  "position": "Logo",
+                  "colorName": "Snow",
+                  "colorCode": "Z003",
+                  "refs": [
+                    "E2"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "灰组",
+              "rows": [
+                {
+                  "part": "Crown",
+                  "position": "Crown",
+                  "colorName": "Gray",
+                  "colorCode": "Z004",
+                  "refs": [
+                    "E3"
+                  ]
+                },
+                {
+                  "part": "Visor",
+                  "position": "Visor",
+                  "colorName": "Ink",
+                  "colorCode": "Z005",
+                  "refs": [
+                    "E3"
+                  ]
+                },
+                {
+                  "part": "Logo",
+                  "position": "Logo",
+                  "colorName": "Snow",
+                  "colorCode": "Z003",
+                  "refs": [
+                    "E3"
+                  ]
+                }
+              ]
+            }
+          ],
+          "refs": [
+            "E2",
+            "E3"
+          ],
+          "rules": [
+            "K1-02",
+            "K3-04"
+          ]
+        }
+      ],
+      [
+        {
+          "logos": [
+            {
+              "position": "front",
+              "logoId": "G01",
+              "process": "flat embroidery",
+              "colors": [
+                "Snow Z003"
+              ],
+              "rawWidth": "81,28 mm",
+              "rawHeight": "1 1/4 in",
+              "width": 3.2,
+              "height": 1.25,
+              "unit": "inch",
+              "approvalRequired": true,
+              "notes": "宽高见前片引线",
+              "refs": [
+                "E4"
+              ]
+            }
+          ],
+          "refs": [
+            "E4"
+          ],
+          "rules": [
+            "K1-04",
+            "K1-06"
+          ]
+        }
+      ],
+      [
+        {
+          "construction": {
+            "silhouette": "baseball cap",
+            "closure": "buckle",
+            "sweatband": "cotton band"
+          },
+          "brim": {
+            "type": "flat visor"
+          },
+          "materials": [
+            {
+              "category": "material",
+              "name": "M1 cotton twill",
+              "refs": [
+                "E5"
+              ]
+            },
+            {
+              "category": "sweatband",
+              "name": "M2 cotton band",
+              "refs": [
+                "E5"
+              ]
+            },
+            {
+              "category": "closure",
+              "name": "M3 buckle",
+              "refs": [
+                "E5"
+              ]
+            }
+          ],
+          "stitching": [],
+          "packaging": {
+            "method": "待确认"
+          },
+          "quality": {
+            "standard": "待确认"
+          },
+          "refs": [
+            "E1",
+            "E5"
+          ],
+          "rules": [
+            "K1-03"
+          ]
+        }
+      ],
+      {
+        "id": "E1",
+        "page": 1,
+        "region": "标题与结构",
+        "text": "SIM-H1 / DEMO CAP / baseball cap / flat visor / buckle / cotton band. 两个配色，一处标，三行料。",
+        "method": "text"
+      },
+      {
+        "id": "E2",
+        "page": 2,
+        "region": "左表",
+        "text": "青组 Crown Teal Z001 / Visor Sand Z002 / Logo Snow Z003",
+        "method": "text"
+      },
+      {
+        "id": "E3",
+        "page": 2,
+        "region": "右表",
+        "text": "灰组 Crown Gray Z004 / Visor Ink Z005 / Logo Snow Z003",
+        "method": "text"
+      },
+      {
+        "id": "E4",
+        "page": 3,
+        "region": "前片引线",
+        "text": "front G01 flat embroidery Snow Z003 W 81,28 mm H 1 1/4 in",
+        "method": "text"
+      },
+      {
+        "id": "E5",
+        "page": 4,
+        "region": "物料表",
+        "text": "M1 cotton twill / M2 cotton band / M3 buckle",
+        "method": "text"
+      }
+    ],
+    "supersedes": null,
+    "part": 1,
+    "scope": "本岗全部授权对象"
+  },
+  "receipt": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "Q1",
+    "owner": "Q",
+    "attempt": 1,
+    "total": 1,
+    "part": 1,
+    "status": "return",
+    "output": {
+      "checks": [
+        "两组各三行",
+        "图案宽3.2英寸超限",
+        "汗带一致"
+      ],
+      "discrepancies": [
+        "青组檐面串右表，核左表第二行 E2，补局部图"
+      ],
+      "target": "B",
+      "refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "rules": [
+        "K3-04",
+        "K1-02",
+        "K1-04",
+        "K1-06",
+        "K1-10"
+      ]
+    },
+    "issues": [
+      "approval 宽超限"
+    ],
+    "finalDecision": "RETURN",
+    "nextActionForHuman": "待B补查左表",
+    "end": true
+  }
+}

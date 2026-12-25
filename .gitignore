@@ -8,3 +8,11 @@ __pycache__/
 *.drawio
 node_modules/
 .env
+
+install.log
+*.pyc
+*.pyo
+.env.*
+*.sqlite
+*.db
+artifacts/

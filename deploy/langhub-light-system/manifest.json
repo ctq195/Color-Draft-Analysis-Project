@@ -1,0 +1,56 @@
+{
+  "name": "CapSpec｜帽款彩稿智能解析平台",
+  "brand": "CapSpec",
+  "company": "NovaCrest",
+  "tagline": "From Artwork to Order. 从一张彩稿，到一份生产订单。",
+  "form": "B-static-hub-configurable-backend",
+  "entry": "index.html",
+  "version": "3.3.3-phase5-r6",
+  "updatedAt": "2026-12-23",
+  "build": "none (plain HTML/CSS/JS)",
+  "dataScope": "synthetic-only",
+  "files": [
+    "index.html",
+    "hub.css",
+    "hub.js",
+    "config.js",
+    "config.example.js",
+    "manifest.json",
+    "README.md",
+    "brand/capspec.svg",
+    "brand/capspec.png",
+    "brand/capspec-icon.svg",
+    "console/index.html",
+    "console/app.js",
+    "console/style.css",
+    "console/monitor.js",
+    "console/monitor.css"
+  ],
+  "config": {
+    "API_BASE": "",
+    "CONSOLE_URL": "",
+    "MONITOR_ENABLED": false
+  },
+  "backendContract": {
+    "probe": "GET {API_BASE}/jobs",
+    "upload": "POST {API_BASE}/jobs (multipart file, X-Desk: 1)",
+    "detail": "GET {API_BASE}/jobs/{id}",
+    "parse": "POST {API_BASE}/jobs/{id}/parse (X-Desk: 1)",
+    "monitor": "GET {API_BASE}/api/tasks/{id}/monitor",
+    "events": "GET {API_BASE}/api/tasks/{id}/events",
+    "orchestrate": "POST {API_BASE}/api/tasks/{id}/orchestrate",
+    "console": "{CONSOLE_BASE}/#{backendJobId}"
+  },
+  "handoffSchema": "capspec.handoff.v1",
+  "secrets": "none; no hardcoded hosts; no tokens",
+  "ui": {
+    "landing": "产品封面连续向下滚动叙事：四幕（封面/读懂彩稿/五岗协作/人工复核）位于正常文档流、无页码/计数，滚动驱动进度与逐幕显现、支持反向回看、刷新恢复（15 秒内 localStorage 记录恢复滚动位置）、减少动态时静态可读；吸顶头部常驻；叙事后接疏朗的「怎么运行」五步独立页（上传/解析/协作/校验/复核），简介收束为品牌主张与进入工作台按钮（已删除密集五岗卡片页、怎么设计块与长说明）",
+    "connection": "顶部小型状态胶囊（不再使用大横幅）",
+    "taskList": "任务列表点击任务为普通同窗口 <a href>：自托管/普通浏览器直接同窗口跳转完整复核台（不新开窗口、不 target=_blank）；在 LangHub 等嵌入式宿主（window.self !== window.top）且提供 NoumiBridge.navigation.openExternal 时，拦截点击并立即调用平台桥打开完整复核台，避免宿主 CSP frame-src 将应用 iframe 变为错误页；离线/无后端任务进入轻量操作页",
+    "taskDetail": "轻量操作页（无内嵌 iframe）：打开复核台、解析/刷新/只读监控/离线交接",
+    "handoff": "低频“离线交接包”弹窗（仅断连/无后端任务时出现）",
+    "console": "自托管为普通同窗口 <a href> 直接跳转（不内嵌 iframe、不 target=_blank）；LangHub 嵌入式宿主 CSP 拦截子框架跳转，点击时由平台桥 openExternal 打开完整复核台",
+    "monitor": "只读抽屉，读取 GET /api/tasks/{backendJobId}/monitor 与 /events",
+    "workbench": "工作台为视口内双栏：新建任务与任务列表等高对齐，任务列表内部独立滚动，新任务区不随列表滚动"
+  }
+}

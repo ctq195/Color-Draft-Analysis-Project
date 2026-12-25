@@ -1,0 +1,122 @@
+{
+  "dispatch": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "C1",
+    "owner": "C",
+    "attempt": 1,
+    "total": 1,
+    "method": "text",
+    "inputs": [
+      "A1",
+      "E4"
+    ],
+    "context": [
+      [
+        {
+          "itemNumber": "SIM-H1",
+          "styleName": "DEMO CAP",
+          "plan": {
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ],
+            "D": [
+              1,
+              4
+            ]
+          },
+          "refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "rules": [
+            "K1-01"
+          ]
+        }
+      ],
+      {
+        "id": "E4",
+        "page": 3,
+        "region": "前片引线",
+        "text": "front G01 flat embroidery Snow Z003 W 81,28 mm H 1 1/4 in",
+        "method": "text"
+      }
+    ],
+    "supersedes": null,
+    "part": 1,
+    "scope": "本岗全部授权对象"
+  },
+  "receipt": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "C1",
+    "owner": "C",
+    "attempt": 1,
+    "total": 1,
+    "part": 1,
+    "status": "done",
+    "output": {
+      "logos": [
+        {
+          "position": "front",
+          "logoId": "G01",
+          "process": "flat embroidery",
+          "colors": [
+            "Snow Z003"
+          ],
+          "rawWidth": "81,28 mm",
+          "rawHeight": "1 1/4 in",
+          "width": 3.2,
+          "height": 1.25,
+          "unit": "inch",
+          "approvalRequired": true,
+          "notes": "宽高见前片引线",
+          "refs": [
+            "E4"
+          ]
+        }
+      ],
+      "refs": [
+        "E4"
+      ],
+      "rules": [
+        "K1-04",
+        "K1-06"
+      ]
+    },
+    "issues": [
+      "approval 宽超限"
+    ],
+    "finalDecision": "REVIEW",
+    "nextActionForHuman": "原稿对照、选组、商务补录并知悉超限",
+    "end": true
+  }
+}

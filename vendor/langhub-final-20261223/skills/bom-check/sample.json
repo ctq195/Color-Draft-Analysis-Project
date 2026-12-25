@@ -1,0 +1,146 @@
+{
+  "dispatch": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "D1",
+    "owner": "D",
+    "attempt": 1,
+    "total": 1,
+    "method": "text",
+    "inputs": [
+      "A1",
+      "E1",
+      "E5"
+    ],
+    "context": [
+      [
+        {
+          "itemNumber": "SIM-H1",
+          "styleName": "DEMO CAP",
+          "plan": {
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ],
+            "D": [
+              1,
+              4
+            ]
+          },
+          "refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "rules": [
+            "K1-01"
+          ]
+        }
+      ],
+      {
+        "id": "E1",
+        "page": 1,
+        "region": "标题与结构",
+        "text": "SIM-H1 / DEMO CAP / baseball cap / flat visor / buckle / cotton band. 两个配色，一处标，三行料。",
+        "method": "text"
+      },
+      {
+        "id": "E5",
+        "page": 4,
+        "region": "物料表",
+        "text": "M1 cotton twill / M2 cotton band / M3 buckle",
+        "method": "text"
+      }
+    ],
+    "supersedes": null,
+    "part": 1,
+    "scope": "本岗全部授权对象"
+  },
+  "receipt": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "D1",
+    "owner": "D",
+    "attempt": 1,
+    "total": 1,
+    "part": 1,
+    "status": "done",
+    "output": {
+      "construction": {
+        "silhouette": "baseball cap",
+        "closure": "buckle",
+        "sweatband": "cotton band"
+      },
+      "brim": {
+        "type": "flat visor"
+      },
+      "materials": [
+        {
+          "category": "material",
+          "name": "M1 cotton twill",
+          "refs": [
+            "E5"
+          ]
+        },
+        {
+          "category": "sweatband",
+          "name": "M2 cotton band",
+          "refs": [
+            "E5"
+          ]
+        },
+        {
+          "category": "closure",
+          "name": "M3 buckle",
+          "refs": [
+            "E5"
+          ]
+        }
+      ],
+      "stitching": [],
+      "packaging": {
+        "method": "待确认"
+      },
+      "quality": {
+        "standard": "待确认"
+      },
+      "refs": [
+        "E1",
+        "E5"
+      ],
+      "rules": [
+        "K1-03"
+      ]
+    },
+    "issues": [],
+    "finalDecision": "REVIEW",
+    "nextActionForHuman": "等待汇总后对照",
+    "end": true
+  }
+}

@@ -1,0 +1,164 @@
+/* 监控面板：全部选择器以 .nc-monitor 作用域隔离，不影响既有复核台布局与样式。 */
+.nc-monitor,
+.nc-monitor * { box-sizing: border-box; }
+.nc-monitor {
+  --nc-bg: #ffffff;
+  --nc-ink: #17202a;
+  --nc-muted: #5f6b76;
+  --nc-line: #dfe5ea;
+  --nc-accent: #1f5f8b;
+  --nc-warn: #b56a00;
+  --nc-err: #b3261e;
+  --nc-ok: #1e7a46;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--nc-ink);
+}
+.nc-monitor .nc-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  background: #17202a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0,0,0,.25);
+}
+.nc-monitor .nc-fab .nc-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #7bd88f;
+  box-shadow: 0 0 0 3px rgba(123,216,143,.22);
+}
+.nc-monitor .nc-fab .nc-fab-mode { font-size: 11px; font-weight: 700; letter-spacing: .04em; opacity: .92; }
+.nc-monitor .nc-fab.mock .nc-dot { background: #f3c04f; box-shadow: 0 0 0 3px rgba(243,192,79,.22); }
+.nc-monitor .nc-fab.manual .nc-dot { background: #61b8ff; box-shadow: 0 0 0 3px rgba(97,184,255,.22); }
+.nc-monitor .nc-fab.live .nc-dot { background: #ff8d7a; box-shadow: 0 0 0 3px rgba(255,141,122,.22); }
+/* 监控入口悬浮在右下角时，为底部操作栏预留空间，避免遮挡保存/下一步等按钮。 */
+body.nc-monitor-on footer { padding-right: 170px; }
+
+.nc-monitor .nc-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15, 23, 32, .42);
+  display: none;
+}
+.nc-monitor .nc-overlay.open { display: block; }
+.nc-monitor .nc-drawer {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(480px, 94vw);
+  max-width: 100vw;
+  background: var(--nc-bg);
+  box-shadow: -12px 0 36px rgba(0,0,0,.22);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.nc-monitor .nc-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--nc-line);
+  background: #f7f9fb;
+}
+.nc-monitor .nc-head h2 { margin: 0; font-size: 15px; flex: 1; min-width: 0; }
+.nc-monitor .nc-head h2 small { display: block; margin-top: 2px; color: var(--nc-muted); font-size: 11px; font-weight: 400; }
+.nc-monitor .nc-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+  border: 1px solid currentColor;
+}
+.nc-monitor .nc-badge.mock { color: #8a5a00; background: #fff5d6; }
+.nc-monitor .nc-badge.manual { color: #0b5b94; background: #e8f4ff; }
+.nc-monitor .nc-badge.live { color: #9c2b1d; background: #ffece8; }
+.nc-monitor .nc-btn {
+  appearance: none; border: 1px solid var(--nc-line); background: #fff; color: var(--nc-ink);
+  border-radius: 7px; padding: 5px 9px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.nc-monitor .nc-btn:hover { background: #f1f5f8; }
+.nc-monitor .nc-btn.icon { padding: 5px 8px; font-size: 16px; line-height: 1; }
+.nc-monitor .nc-body {
+  flex: 1; overflow-y: auto; padding: 14px 16px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.nc-monitor .nc-card {
+  border: 1px solid var(--nc-line); border-radius: 10px; background: #fff; padding: 10px 12px;
+}
+.nc-monitor .nc-card h3 { margin: 0 0 8px; font-size: 12px; color: var(--nc-muted); font-weight: 700; letter-spacing: .02em; }
+.nc-monitor .nc-muted { color: var(--nc-muted); }
+.nc-monitor .nc-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; word-break: break-all; }
+.nc-monitor .nc-kv { display: grid; grid-template-columns: 84px 1fr; gap: 4px 8px; font-size: 12px; }
+.nc-monitor .nc-kv dt { color: var(--nc-muted); }
+.nc-monitor .nc-kv dd { margin: 0; word-break: break-word; }
+.nc-monitor .nc-modes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nc-monitor .nc-conn { margin-left: auto; font-size: 11px; color: var(--nc-muted); white-space: nowrap; }
+.nc-monitor .nc-conn.live { color: var(--nc-ok); }
+.nc-monitor .nc-conn.offline { color: var(--nc-warn); }
+
+.nc-monitor .nc-health { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nc-monitor .nc-health-item {
+  border: 1px solid var(--nc-line); border-radius: 8px; padding: 6px 8px; font-size: 11px;
+  display: flex; align-items: center; gap: 6px;
+}
+.nc-monitor .nc-health-item.bad { border-color: #f0b8b3; background: #fff5f3; }
+.nc-monitor .nc-health-item .nc-pill { margin-left: auto; font-weight: 700; }
+.nc-monitor .nc-health-item.ok .nc-pill { color: var(--nc-ok); }
+.nc-monitor .nc-health-item.bad .nc-pill { color: var(--nc-err); }
+
+.nc-monitor .nc-lanes { display: flex; flex-direction: column; gap: 6px; }
+.nc-monitor .nc-lane {
+  border: 1px solid var(--nc-line); border-radius: 8px; padding: 7px 9px;
+  display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: start;
+}
+.nc-monitor .nc-lane .nc-role {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: #edf2f6; font-weight: 800; font-size: 12px;
+}
+.nc-monitor .nc-lane.accepted .nc-role { background: #e3f5ea; color: var(--nc-ok); }
+.nc-monitor .nc-lane.failed .nc-role, .nc-monitor .nc-lane.verify_failed .nc-role, .nc-monitor .nc-lane.rejected .nc-role { background: #fde9e7; color: var(--nc-err); }
+.nc-monitor .nc-lane.waiting_human .nc-role, .nc-monitor .nc-lane.dispatched .nc-role, .nc-monitor .nc-lane.running .nc-role { background: #fff3d6; color: #8a5a00; }
+.nc-monitor .nc-lane .nc-lane-main { min-width: 0; }
+.nc-monitor .nc-lane .nc-lane-title { font-weight: 700; font-size: 12px; }
+.nc-monitor .nc-lane .nc-lane-sub { color: var(--nc-muted); font-size: 11px; margin-top: 2px; word-break: break-word; }
+.nc-monitor .nc-lane .nc-status { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.nc-monitor .nc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.nc-monitor .nc-chip {
+  border: 1px solid var(--nc-line); background: #f7f9fb; border-radius: 999px;
+  padding: 1px 7px; font-size: 10px; cursor: pointer; color: var(--nc-accent);
+}
+.nc-monitor .nc-chip:hover { background: #e8f1f8; }
+.nc-monitor .nc-issues { margin: 6px 0 0; padding-left: 16px; font-size: 11px; color: var(--nc-muted); }
+.nc-monitor .nc-issues li { margin: 1px 0; }
+
+.nc-monitor .nc-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+.nc-monitor .nc-filters select, .nc-monitor .nc-filters input {
+  font: inherit; font-size: 12px; padding: 4px 7px; border: 1px solid var(--nc-line); border-radius: 6px; background: #fff; color: var(--nc-ink);
+  min-width: 0;
+}
+.nc-monitor .nc-filters input { flex: 1; min-width: 90px; }
+.nc-monitor .nc-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.nc-monitor .nc-event {
+  border-left: 3px solid var(--nc-line); padding: 5px 8px; border-radius: 0 7px 7px 0; background: #fafbfc; font-size: 11px;
+}
+.nc-monitor .nc-event.warning { border-left-color: #e2a400; background: #fffaf0; }
+.nc-monitor .nc-event.error { border-left-color: #c94336; background: #fff6f5; }
+.nc-monitor .nc-event .nc-ev-top { display: flex; gap: 6px; align-items: baseline; }
+.nc-monitor .nc-event .nc-seq { color: var(--nc-muted); font-family: ui-monospace, Menlo, monospace; }
+.nc-monitor .nc-event .nc-ev-type { font-weight: 700; }
+.nc-monitor .nc-event .nc-ev-time { margin-left: auto; color: var(--nc-muted); white-space: nowrap; }
+.nc-monitor .nc-event .nc-ev-detail { color: var(--nc-muted); margin-top: 2px; word-break: break-word; white-space: pre-wrap; }
+.nc-monitor .nc-empty { color: var(--nc-muted); font-size: 12px; padding: 8px 0; }
+.nc-monitor .nc-foot { border-top: 1px solid var(--nc-line); padding: 9px 16px; display: flex; gap: 8px; align-items: center; background: #f7f9fb; }
+.nc-monitor .nc-foot .nc-muted { font-size: 11px; flex: 1; }
+
+@media (max-width: 640px) {
+  .nc-monitor .nc-drawer { width: 100vw; left: 0; right: 0; }
+  .nc-monitor .nc-health { grid-template-columns: 1fr; }
+  .nc-monitor .nc-fab { right: 12px; bottom: 12px; padding: 9px 12px; }
+  body.nc-monitor-on footer { padding-right: 10px; padding-bottom: 64px; }
+  .nc-monitor .nc-kv { grid-template-columns: 72px 1fr; }
+}

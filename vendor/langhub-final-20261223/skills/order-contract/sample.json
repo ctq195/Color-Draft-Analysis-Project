@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0",
+  "sourceSystem": "ai-colorway-parser",
+  "sourceTaskId": "SIM-001",
+  "parsedAt": "2026-01-01T10:00:00+08:00",
+  "confidence": 0.91,
+  "warnings": [
+    "宽超限，已人工知悉，仍需审批",
+    "配色低置信，人工已核",
+    "车缝、包装、质检待确认（选填）"
+  ],
+  "order": {
+    "sourceOrderNo": "SIM-O1",
+    "customerPoNumber": "SIM-PO1",
+    "customerName": "合成教学客户",
+    "orderDate": "2026-01-01",
+    "requestedShipDate": "2026-02-01",
+    "lines": [
+      {
+        "lineNumber": "00010",
+        "itemNumber": "SIM-H1",
+        "styleName": "DEMO CAP",
+        "quantity": 24,
+        "uom": "PCS",
+        "unitPrice": 5.25,
+        "sizes": [],
+        "colorway": "青组",
+        "colors": [
+          {
+            "part": "Crown",
+            "position": "Crown",
+            "colorName": "Teal",
+            "colorCode": "Z001",
+            "refs": [
+              "E2"
+            ]
+          },
+          {
+            "part": "Visor",
+            "position": "Visor",
+            "colorName": "Sand",
+            "colorCode": "Z002",
+            "refs": [
+              "E2",
+              "E6"
+            ]
+          },
+          {
+            "part": "Logo",
+            "position": "Logo",
+            "colorName": "Snow",
+            "colorCode": "Z003",
+            "refs": [
+              "E2"
+            ]
+          }
+        ],
+        "logos": [
+          {
+            "position": "front",
+            "logoId": "G01",
+            "process": "flat embroidery",
+            "colors": [
+              "Snow Z003"
+            ],
+            "rawWidth": "81,28 mm",
+            "rawHeight": "1 1/4 in",
+            "width": 3.2,
+            "height": 1.25,
+            "unit": "inch",
+            "approvalRequired": true,
+            "notes": "宽高见前片引线",
+            "refs": [
+              "E4"
+            ]
+          }
+        ],
+        "confidence": {
+          "overall": 0.91,
+          "fields": [
+            {
+              "field": "lines.0.itemNumber",
+              "confidence": 0.94
+            },
+            {
+              "field": "lines.0.styleName",
+              "confidence": 0.94
+            },
+            {
+              "field": "lines.0.colors",
+              "confidence": 0.82
+            },
+            {
+              "field": "lines.0.logos",
+              "confidence": 0.94
+            },
+            {
+              "field": "lines.0.materials",
+              "confidence": 0.94
+            },
+            {
+              "field": "lines.0.construction",
+              "confidence": 0.94
+            },
+            {
+              "field": "lines.0.brim",
+              "confidence": 0.94
+            }
+          ]
+        },
+        "attachments": [],
+        "construction": {
+          "silhouette": "baseball cap",
+          "closure": "buckle",
+          "sweatband": "cotton band"
+        },
+        "brim": {
+          "type": "flat visor"
+        },
+        "materials": [
+          {
+            "category": "material",
+            "name": "M1 cotton twill",
+            "refs": [
+              "E5"
+            ]
+          },
+          {
+            "category": "sweatband",
+            "name": "M2 cotton band",
+            "refs": [
+              "E5"
+            ]
+          },
+          {
+            "category": "closure",
+            "name": "M3 buckle",
+            "refs": [
+              "E5"
+            ]
+          }
+        ],
+        "stitching": [],
+        "packaging": {
+          "method": "待确认"
+        },
+        "quality": {
+          "standard": "待确认"
+        }
+      }
+    ],
+    "totalQty": 24,
+    "totalAmount": 126
+  },
+  "rawPayload": {
+    "manualOverrideFields": [
+      "order.sourceOrderNo",
+      "order.customerPoNumber",
+      "order.customerName",
+      "order.orderDate",
+      "order.requestedShipDate",
+      "order.lines.0.quantity",
+      "order.lines.0.unitPrice",
+      "order.lines.0.uom",
+      "order.lines.0.colorway"
+    ],
+    "selectedColor": 0,
+    "checked": true,
+    "approved": true,
+    "evidence": {
+      "E1": {
+        "id": "E1",
+        "page": 1,
+        "region": "标题与结构",
+        "text": "SIM-H1 / DEMO CAP / baseball cap / flat visor / buckle / cotton band. 两个配色，一处标，三行料。",
+        "method": "text"
+      },
+      "E2": {
+        "id": "E2",
+        "page": 2,
+        "region": "左表",
+        "text": "青组 Crown Teal Z001 / Visor Sand Z002 / Logo Snow Z003",
+        "method": "text"
+      },
+      "E3": {
+        "id": "E3",
+        "page": 2,
+        "region": "右表",
+        "text": "灰组 Crown Gray Z004 / Visor Ink Z005 / Logo Snow Z003",
+        "method": "text"
+      },
+      "E4": {
+        "id": "E4",
+        "page": 3,
+        "region": "前片引线",
+        "text": "front G01 flat embroidery Snow Z003 W 81,28 mm H 1 1/4 in",
+        "method": "text"
+      },
+      "E5": {
+        "id": "E5",
+        "page": 4,
+        "region": "物料表",
+        "text": "M1 cotton twill / M2 cotton band / M3 buckle",
+        "method": "text"
+      },
+      "E6": {
+        "id": "E6",
+        "page": 2,
+        "region": "左表第二行放大",
+        "text": "青组 Visor Sand Z002",
+        "method": "crop"
+      }
+    }
+  }
+}

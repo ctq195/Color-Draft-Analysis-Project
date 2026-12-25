@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="96" viewBox="0 0 120 96">
+<title>CapSpec</title>
+<circle cx="83" cy="32" r="26" fill="#ebcf78"/>
+<g stroke="#342f3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M41 15q3-8 10-2" fill="none"/>
+<path d="M6 60Q8 16 46 14Q81 12 89 54L33 66Z" fill="#879aca"/>
+<path d="M28 65Q25 31 46 14Q80 12 89 54Z" fill="#b6c4e2"/>
+<path d="M46 14Q67 20 65 58" fill="none"/>
+<path d="M28 65L89 53L114 64Q93 83 58 75Z" fill="#e8aa93"/>
+<path d="M10 80v10m0-5h37m0-5v10" stroke="#a14f39"/>
+</g>
+<path d="M46 30l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff4cf"/>
+
+</svg>

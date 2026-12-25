@@ -1,0 +1,175 @@
+{
+  "dispatch": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "B1",
+    "owner": "B",
+    "attempt": 1,
+    "total": 1,
+    "method": "text",
+    "inputs": [
+      "A1",
+      "E2",
+      "E3"
+    ],
+    "context": [
+      [
+        {
+          "itemNumber": "SIM-H1",
+          "styleName": "DEMO CAP",
+          "plan": {
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ],
+            "D": [
+              1,
+              4
+            ]
+          },
+          "refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "rules": [
+            "K1-01"
+          ]
+        }
+      ],
+      {
+        "id": "E2",
+        "page": 2,
+        "region": "左表",
+        "text": "青组 Crown Teal Z001 / Visor Sand Z002 / Logo Snow Z003",
+        "method": "text"
+      },
+      {
+        "id": "E3",
+        "page": 2,
+        "region": "右表",
+        "text": "灰组 Crown Gray Z004 / Visor Ink Z005 / Logo Snow Z003",
+        "method": "text"
+      }
+    ],
+    "supersedes": null,
+    "part": 1,
+    "scope": "本岗全部授权对象"
+  },
+  "receipt": {
+    "header": {
+      "project": "TRAIN",
+      "taskId": "SIM-001",
+      "revision": 1,
+      "knowledgeVersion": "K1.0",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mode": "offline"
+    },
+    "id": "B1",
+    "owner": "B",
+    "attempt": 1,
+    "total": 1,
+    "part": 1,
+    "status": "done",
+    "output": {
+      "groups": [
+        {
+          "name": "青组",
+          "rows": [
+            {
+              "part": "Crown",
+              "position": "Crown",
+              "colorName": "Teal",
+              "colorCode": "Z001",
+              "refs": [
+                "E2"
+              ]
+            },
+            {
+              "part": "Visor",
+              "position": "Visor",
+              "colorName": "Sand",
+              "colorCode": "Z002",
+              "refs": [
+                "E2"
+              ]
+            },
+            {
+              "part": "Logo",
+              "position": "Logo",
+              "colorName": "Snow",
+              "colorCode": "Z003",
+              "refs": [
+                "E2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "灰组",
+          "rows": [
+            {
+              "part": "Crown",
+              "position": "Crown",
+              "colorName": "Gray",
+              "colorCode": "Z004",
+              "refs": [
+                "E3"
+              ]
+            },
+            {
+              "part": "Visor",
+              "position": "Visor",
+              "colorName": "Ink",
+              "colorCode": "Z005",
+              "refs": [
+                "E3"
+              ]
+            },
+            {
+              "part": "Logo",
+              "position": "Logo",
+              "colorName": "Snow",
+              "colorCode": "Z003",
+              "refs": [
+                "E3"
+              ]
+            }
+          ]
+        }
+      ],
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "rules": [
+        "K1-02",
+        "K3-04"
+      ]
+    },
+    "issues": [],
+    "finalDecision": "REVIEW",
+    "nextActionForHuman": "等待汇总后对照",
+    "end": true
+  }
+}

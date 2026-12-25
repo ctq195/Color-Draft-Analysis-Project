@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CapSpec｜帽款彩稿智能解析平台</title>
+<link rel="icon" type="image/svg+xml" href="./brand/capspec-icon.svg">
+<link rel="stylesheet" href="./hub.css">
+</head>
+<body>
+<!-- ========== 落地页：产品封面滚动叙事（默认首屏） ========== -->
+<section class="cd-landing" id="view-landing">
+  <header class="cd-landing-head" id="landingHead">
+    <div class="cd-brand">
+      <img class="cd-mark" src="./brand/capspec-icon.svg" alt="" width="52" height="42">
+      <span class="cd-name"><b>CapSpec</b><i>帽款彩稿智能解析平台</i></span>
+    </div>
+    <div class="cd-head-actions">
+      <button type="button" class="cd-textbtn" id="landingSettings">连接设置</button>
+      <button type="button" class="cd-primary cd-small" id="enterBtn">进入工作台 →</button>
+    </div>
+  </header>
+
+  <div class="cd-scrollbar" aria-hidden="true"><i id="landingBar"></i></div>
+
+  <!-- 连续向下滚动：每一幕都是正常文档流中的一段，不使用吸顶替换 -->
+  <div class="cd-narr" id="narr">
+    <article class="cd-scene cd-flow is-active" data-scene="0">
+      <div class="cd-flow-inner">
+        <div class="cd-flow-copy">
+          <p class="cd-eyebrow">CAPSPEC · FROM ARTWORK TO ORDER.</p>
+          <h1>从一张彩稿，<br>到一份生产订单。</h1>
+          <p class="cd-lead">帽款彩稿智能解析平台。把彩稿读懂，把规格讲清，把复核留给人。</p>
+          <p class="cd-flow-hint">向下滚动，依次看读懂彩稿、五岗协作与人工复核。</p>
+        </div>
+        <div class="cd-stage-art" aria-hidden="true">
+          <span class="cd-art-halo"></span>
+          <div class="cd-art-board">
+            <span class="cd-art-label">ARTWORK · 合成彩稿</span>
+            <img class="cd-art-cap" src="./brand/capspec-icon.svg" alt="" width="240" height="192">
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cd-scene cd-flow" data-scene="1">
+      <div class="cd-flow-inner">
+        <div class="cd-flow-copy">
+          <p class="cd-scene-no">读懂彩稿</p>
+          <h2>一张彩稿，<br>拆成可复核的规格。</h2>
+          <p>后端解析彩稿，把画面拆成结构化的规格，并保留原文证据位置，方便逐项对照。</p>
+          <ul class="cd-flow-points">
+            <li><b>款式结构</b><span>帽型、帽檐、帽围与部件关系</span></li>
+            <li><b>配色归组</b><span>主色、辅色、近似色与色号线索</span></li>
+            <li><b>图案 / Logo</b><span>位置、尺寸、工艺方式与文字内容</span></li>
+            <li><b>物料清单</b><span>面料、辅料、用量单位与结构对应</span></li>
+          </ul>
+        </div>
+        <div class="cd-stage-art" aria-hidden="true">
+          <span class="cd-art-halo"></span>
+          <div class="cd-art-board">
+            <span class="cd-art-label">ARTWORK · 合成彩稿</span>
+            <img class="cd-art-cap" src="./brand/capspec-icon.svg" alt="" width="240" height="192">
+            <span class="cd-art-scan"></span>
+            <div class="cd-art-specs">
+              <span><b>款式结构</b><i></i></span>
+              <span><b>配色归组</b><i></i></span>
+              <span><b>图案 / Logo</b><i></i></span>
+              <span><b>物料清单</b><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cd-scene cd-flow is-rev" data-scene="2">
+      <div class="cd-flow-inner">
+        <div class="cd-flow-copy">
+          <p class="cd-scene-no">五岗协作</p>
+          <h2>五个岗位，<br>围绕同一张彩稿。</h2>
+          <p>授权解析服务按工单编排五个数字员工：并行只读检查，各出一份回执，再由确定性校验与人工接棒。</p>
+          <ul class="cd-role-pills">
+            <li><b>跟单审稿员</b><span>文档路由 · 齐套与可读性</span></li>
+            <li><b>图案工艺员</b><span>图案工艺可行性与风险</span></li>
+            <li><b>配色核对员</b><span>配色归组与近似色疑点</span></li>
+            <li><b>物料结构员</b><span>BOM 物料与款式结构对应</span></li>
+            <li><b>订单质检员</b><span>交叉质检与待确认清单</span></li>
+          </ul>
+        </div>
+        <div class="cd-stage-art" aria-hidden="true">
+          <span class="cd-art-halo"></span>
+          <div class="cd-art-board">
+            <span class="cd-art-label">ARTWORK · 合成彩稿</span>
+            <img class="cd-art-cap" src="./brand/capspec-icon.svg" alt="" width="240" height="192">
+            <div class="cd-art-roles">
+              <span>跟单</span><span>配色</span><span>图案</span><span>物料</span><span>质检</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cd-scene cd-flow" data-scene="3">
+      <div class="cd-flow-inner">
+        <div class="cd-flow-copy">
+          <p class="cd-scene-no">人工复核</p>
+          <h2>机器整理，<br>决定留给人。</h2>
+          <p>只读监控与人工确认在同一条边界内：数字员工只给回执，不写订单，不锁定，不审批，不替代确认。</p>
+          <ul class="cd-flow-points">
+            <li><b>数字员工</b><span>只读工单与证据，只返回回执</span></li>
+            <li><b>人工复核</b><span>确认用色、工艺取舍与异常处理</span></li>
+            <li><b>下游系统</b><span>业务回填、导入与最终回执</span></li>
+          </ul>
+        </div>
+        <div class="cd-stage-art" aria-hidden="true">
+          <span class="cd-art-halo"></span>
+          <div class="cd-art-board">
+            <span class="cd-art-label">ARTWORK · 合成彩稿</span>
+            <img class="cd-art-cap" src="./brand/capspec-icon.svg" alt="" width="240" height="192">
+            <div class="cd-art-review">
+              <span class="cd-stamp">✓ 人工确认</span>
+              <small>只读监控 · 回执留痕</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 怎么运行：五步流程，独立成页，留白更足 -->
+  <section class="cd-run" id="run">
+    <div class="cd-run-inner">
+      <header class="cd-run-head">
+        <p class="cd-eyebrow">CAPSPEC · 怎么运行</p>
+        <h2>五步，从彩稿到人工复核。</h2>
+      </header>
+      <ol class="cd-run-list">
+        <li><b>01</b><span><em>上传</em>在入口提交自制合成彩稿 PDF；任务先登记，再由授权解析服务接手。</span></li>
+        <li><b>02</b><span><em>解析</em>后端把彩稿拆成款式结构、配色归组、图案 Logo 与物料清单，并保留证据位置。</span></li>
+        <li><b>03</b><span><em>协作</em>后端按工单编排五岗协作（当前为合成 mock），五岗并行只读检查，各返回一份回执。</span></li>
+        <li><b>04</b><span><em>校验</em>确定性校验脚本兜底检查结构、必填项与订单契约，把疑点汇总出来，不让模型自说自话。</span></li>
+        <li><b>05</b><span><em>复核</em>在完整复核台由人工查看证据、确认或退回；只读监控全程可查、可导出快照。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cd-outro" id="intro">
+    <div class="cd-outro-inner">
+      <div class="cd-outro-copy">
+        <p class="cd-eyebrow">CAPSPEC · 简易介绍</p>
+        <h2>轻入口，重后端，<br>决定留给人。</h2>
+        <div class="cd-outro-cta">
+          <button type="button" class="cd-primary cd-big" id="enterBtn2">进入工作台 →</button>
+          <span class="cd-note">仅合成数据 · 不写订单库 · 不替代人工确认</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="cd-foot">CapSpec · 帽款彩稿智能解析平台 · From Artwork to Order.</footer>
+</section>
+
+<!-- ========== 工作台 ========== -->
+<div class="cd-workbench" id="workbench" hidden>
+  <header class="cd-head">
+    <button type="button" class="cd-brand" id="brandBtn" title="返回首页">
+      <img class="cd-mark" src="./brand/capspec-icon.svg" alt="" width="52" height="42">
+      <span class="cd-name"><b>CapSpec</b><i>帽款彩稿智能解析平台</i></span>
+    </button>
+    <nav class="cd-nav" aria-label="主导航">
+      <button type="button" data-view="home" class="active">任务</button>
+      <button type="button" data-view="settings">连接设置</button>
+    </nav>
+    <span class="cd-spacer"></span>
+    <button type="button" class="cd-pill" id="connPill" title="点击打开连接设置">
+      <span class="cd-dot" id="connDot"></span><span id="connText">检测中…</span>
+    </button>
+  </header>
+
+  <main class="cd-main">
+    <!-- 工作台首页：新建 + 任务列表 -->
+    <section class="cd-view" id="view-home">
+      <div class="cd-home-grid">
+        <div class="cd-card cd-new">
+          <h2>新建任务</h2>
+          <form id="taskForm" novalidate>
+            <label class="cd-field"><span>合成彩稿 PDF</span><input type="file" id="taskFile" accept=".pdf,application/pdf"></label>
+            <label class="cd-field"><span>任务类型</span>
+              <select id="taskType">
+                <option>彩稿解析复核</option>
+                <option>五岗协作（mock）</option>
+                <option>仅人工交接</option>
+              </select>
+            </label>
+            <div class="cd-row">
+              <button type="submit" class="cd-primary" id="taskSubmit">开始解析</button>
+              <span class="cd-hint" id="uploadHint">未连接解析服务时仅登记任务，不解析、不显示假进度。</span>
+            </div>
+          </form>
+        </div>
+        <div class="cd-card cd-tasks">
+          <div class="cd-tasks-head">
+            <div class="cd-tasks-title">
+              <h2>任务 <small id="taskCount"></small></h2>
+              <p class="cd-list-hint">点击任务直接打开完整复核台</p>
+            </div>
+            <input id="taskSearch" class="cd-search" placeholder="搜索文件名 / 编号" aria-label="搜索任务">
+          </div>
+          <div id="taskList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 任务详情（离线任务或深链接的轻量操作页，不含内嵌复核台） -->
+    <section class="cd-view" id="view-task" hidden>
+      <div class="cd-task-head">
+        <button type="button" class="cd-textbtn" id="taskBack">← 任务列表</button>
+        <div class="cd-task-title">
+          <h1 id="taskTitle"></h1>
+          <p class="cd-task-meta"><span id="taskStatusChip"></span><span id="taskMeta"></span></p>
+        </div>
+      </div>
+      <div class="cd-card cd-task-bar">
+        <div class="cd-row" id="taskActions"></div>
+        <p class="cd-hint" id="taskNotice"></p>
+      </div>
+    </section>
+
+    <!-- 连接设置 -->
+    <section class="cd-view" id="view-settings" hidden>
+      <div class="cd-card cd-settings">
+        <h2>连接设置</h2>
+        <label class="cd-field"><span>授权解析服务地址</span><input id="setApi" placeholder="例如 https://your-authorized-host" autocomplete="off"><small>留空表示未连接。保存后会真实请求该地址的 /jobs 检测。</small></label>
+        <label class="cd-field"><span>完整复核台地址（可选）</span><input id="setConsole" placeholder="留空则使用解析服务地址" autocomplete="off"><small>复核台由当前窗口直接打开；点击任务即跳转。</small></label>
+        <div class="cd-row"><button type="button" class="cd-primary" id="setSave">保存并检测</button><button type="button" id="setClear">清除配置</button><span class="cd-hint" id="setMsg"></span></div>
+        <p class="cd-hint">地址仅保存在当前浏览器，不包含任何密钥。后端需要允许本页来源访问（由授权主机运维配置，见包内 README）。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="cd-foot cd-foot-work">仅合成数据 · 不写订单库 · 不替代人工确认</footer>
+</div>
+
+<!-- 只读监控抽屉 -->
+<div class="cd-monitor" id="monitorRoot" hidden>
+  <div class="cd-monitor-mask" data-monitor="close"></div>
+  <aside class="cd-drawer" role="dialog" aria-modal="true" aria-label="只读监控">
+    <div class="cd-drawer-head">
+      <h2>只读监控 <small>只读 · 不改值 / 不锁定 / 不审批</small></h2>
+      <span class="cd-mode mock" id="monMode">—</span>
+      <button type="button" data-monitor="close" aria-label="关闭监控">×</button>
+    </div>
+    <div class="cd-row cd-monitor-controls">
+      <select id="monTask" class="cd-grow" aria-label="监控任务"></select>
+      <button type="button" id="monRefresh">刷新</button>
+      <button type="button" id="monExport">导出快照</button>
+    </div>
+    <div class="cd-drawer-body" id="monBody"></div>
+  </aside>
+</div>
+
+<!-- 离线交接包（断连时可选，低频） -->
+<div class="cd-modal" id="handoffRoot" hidden>
+  <div class="cd-monitor-mask" data-handoff="close"></div>
+  <div class="cd-modal-card" role="dialog" aria-modal="true" aria-label="离线交接包">
+    <div class="cd-drawer-head">
+      <h2>离线交接包 <small>仅入档，不改业务状态</small></h2>
+      <button type="button" data-handoff="close" aria-label="关闭">×</button>
+    </div>
+    <p class="cd-hint">解析服务未连接时，可把合成任务元数据交给人工，或存档派工单/回执原文。</p>
+    <div class="cd-row">
+      <select id="hoTask" class="cd-grow" aria-label="交接任务"></select>
+      <button type="button" class="cd-primary" id="hoExport">导出交接包</button>
+    </div>
+    <div class="cd-row cd-handoff-import">
+      <select id="hoKind" aria-label="交接文件类型"><option value="dispatch">派工单</option><option value="receipt">回执</option></select>
+      <input type="file" id="hoFile" accept=".json,application/json">
+      <button type="button" id="hoImport">入档</button>
+    </div>
+    <textarea id="hoRaw" rows="4" placeholder="或粘贴 JSON 原文"></textarea>
+    <p class="cd-hint" id="hoMsg"></p>
+    <div id="hoFiles"></div>
+  </div>
+</div>
+
+<div id="toast" class="cd-toast" hidden></div>
+<script src="./config.js"></script>
+<script src="./hub.js"></script>
+</body>
+</html>

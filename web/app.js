@@ -2,6 +2,46 @@ const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog')
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const names={itemNumber:'款号',styleName:'款式名称',silhouette:'帽型',closure:'后扣 / 调节',sweatband:'汗带',brim:'帽檐类型',material:'主面料',decoration:'装饰工艺',packaging:'包装标签',stitching:'车缝',quality:'质检',colorway:'目标配色',position:'部位',process:'工艺',width:'宽度',height:'高度',logoId:'图案编号',sourceOrderNo:'来源单号',customerPoNumber:'客户 PO',customerName:'客户名称',quantity:'数量',unitPrice:'单价',orderDate:'下单日期',requestedShipDate:'要求交期',uom:'数量单位'}
 const platform='https://www.langhub.cn/light-systems/ls-cd4069b56dc49f9dba94c0f8e07a4ce0/'
+/* CapSpec 复核台模式（默认开启；仅 ?from=novacrest 显式保留旧 NovaCrest 行为）：
+   上传/返回等入口交还给 CapSpec 工作台，避免从 CapSpec 复核台点击上传时落入 NovaCrest 上传与 Qwen 模型选项。 */
+const query=new URLSearchParams(location.search)
+const fromCapspec=query.get('from')!=='novacrest'
+const CAPSPEC_FALLBACK='https://www.langhub.cn/light-systems/ls-f1fec5ed2316a809d6ffd4029047d607/'
+function capspecHome(){
+ const back=query.get('back')
+ if(back){try{
+  const u=new URL(back,location.href)
+  if(/^https?:$/.test(u.protocol)){
+   // 去掉 LangHub 内部预览参数（__noumi_static_version / __noumi_document 等），避免直接打开时出现空白页。
+   for(const k of [...u.searchParams.keys()]) if(k.startsWith('__noumi_')) u.searchParams.delete(k)
+   u.hash=''
+   if(/^\/light-systems\/ls-[^/]+$/.test(u.pathname)) u.pathname+='/'
+   return u.href
+  }
+ }catch(e){}}
+ return CAPSPEC_FALLBACK
+}
+function toCapspecWorkbench(keepConsole){
+ const jid=location.hash.slice(1)
+ let url
+ try{
+  const u=new URL(capspecHome());u.searchParams.set('view','workbench');
+  if(/^[A-Za-z0-9_-]{1,80}$/.test(jid)&&jid!=='job-1002')u.searchParams.set('returnJob',jid)
+  u.hash='workbench';url=u.href
+ }catch(e){url=capspecHome()+'?view=workbench#workbench'}
+ if(keepConsole){
+  const w=window.open(url,'_blank')
+  if(w){try{w.opener=null}catch(_){}return}
+ }
+ location.href=url
+}
+if(fromCapspec){
+ document.title='CapSpec · 彩稿复核台'
+ const hb=$('#home');if(hb)hb.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim()==='NovaCrest')n.textContent='CapSpec'})
+ const nb=$('#new');if(nb){nb.textContent='返回工作台';nb.title='返回 CapSpec 工作台'}
+ const hist=$('#history');if(hist)hist.title='查看任务记录'
+}
+let historyOpen=false
 let job,ed,meta,tab,page,zoom,toastTimer,timer,dirty=false
 const url=()=>'/jobs/'+job.id
 const notify=s=>{clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,5200)}
@@ -18,7 +58,8 @@ on('#close',()=>modal.close())
 modal.oncancel=e=>{if($('#close').disabled)e.preventDefault()}
 modal.onclose=()=>{$('article').replaceChildren()}
 function go(hash){if(dirty&&!confirm('当前修改未保存，仍要离开吗？'))return;dirty=false;location.hash=hash;if(!hash)load()}
-on('#home',()=>go(''));on('#history',()=>go(''));on('#new',()=>$('#file').click())
+on('#home',()=>fromCapspec?toCapspecWorkbench(true):go(''));on('#history',()=>{historyOpen=true;go('')});on('#new',()=>fromCapspec?toCapspecWorkbench(true):$('#file').click())
+if(fromCapspec&&$('#new'))$('#new').title='前往 CapSpec 新建任务上传彩稿'
 async function upload(file){
  if(!file||dirty&&!confirm('放弃尚未保存的修改？'))return
  let form=new FormData();form.append('file',file);notify('正在校验 PDF…')
@@ -26,7 +67,7 @@ async function upload(file){
 }
 $('#file').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
 function parseOptions(){
- return '<div class="row"><select id="model"><option value="">结构解析 + OCR</option><option value="qwen3-vl:2b">本地视觉 · Qwen3-VL 2B</option><option value="qwen3-vl:4b">本地视觉 · Qwen3-VL 4B</option></select><button id="all">全选</button><button class="primary" id="parse">开始解析 →</button></div><div id="parseError" role="alert"></div><h3>页面范围</h3><div class="thumbs">'+Array.from({length:job.count},(_,i)=>'<label><img loading="lazy" src="'+url()+'/page/'+(i+1)+'?kind=thumb"><input type="checkbox" value="'+(i+1)+'" '+(job.count<=8||i<3?'checked':'')+'> 第 '+(i+1)+' 页</label>').join('')+'</div>'
+ return '<div class="row">'+(fromCapspec?'':'<select id="model"><option value="">结构解析 + OCR</option><option value="qwen3-vl:2b">本地视觉 · Qwen3-VL 2B</option><option value="qwen3-vl:4b">本地视觉 · Qwen3-VL 4B</option></select>')+'<button id="all">全选</button><button class="primary" id="parse">开始解析 →</button></div><div id="parseError" role="alert"></div><h3>页面范围</h3><div class="thumbs">'+Array.from({length:job.count},(_,i)=>'<label><img loading="lazy" src="'+url()+'/page/'+(i+1)+'?kind=thumb"><input type="checkbox" value="'+(i+1)+'" '+(job.count<=8||i<3?'checked':'')+'> 第 '+(i+1)+' 页</label>').join('')+'</div>'
 }
 function bindParse(reparse){
  const selected=()=>[...document.querySelectorAll('.thumbs input:checked')].map(x=>+x.value)
@@ -34,7 +75,7 @@ function bindParse(reparse){
  if(reparse){
   const pages=new Set(meta.overview.map(p=>p.page))
   document.querySelectorAll('.thumbs input').forEach(x=>x.checked=pages.has(+x.value))
-  $('#model').value=meta.model||''
+  if($('#model'))$('#model').value=meta.model||''
   const options=document.querySelectorAll('input[name="parseMode"]')
   options[0].disabled=!!job.output
   options[job.output?1:0].checked=true
@@ -49,7 +90,7 @@ function bindParse(reparse){
  }
  on('#all',()=>document.querySelectorAll('.thumbs input').forEach(x=>x.checked=true))
  button.onclick=async()=>{
-  const pages=selected(),model=$('#model').value
+  const pages=selected(),model=$('#model')?$('#model').value:''
   if(!pages.length){$('.thumbs input').focus();$('#parseError').textContent='请至少选择一页';return}
   $('#parseError').textContent=''
   button.disabled=true
@@ -71,9 +112,15 @@ async function load(){
  clearTimeout(timer)
  const id=location.hash.slice(1)
  if(!id){
+ if(fromCapspec&&!historyOpen)return toCapspecWorkbench()
  const list=await api('/jobs')
  main.innerHTML='<div class="wrap"><section class="intro"><div><div class="eyebrow">NOVACREST / ORDER DESK</div><h1>从帽款彩稿到生产订单</h1><p>对照原稿核对配色、材料与工艺，确认后生成订单。</p><small>课堂内部 · 本地处理 · 人工复核后导出</small></div><button class="drop" id="drop"><svg viewBox="0 0 190 104" aria-hidden="true"><circle cx="131" cy="38" r="36" fill="#ebcf78"/><path d="M14 71Q18 14 79 12Q127 9 140 66L80 83Z" fill="#495478"/><path d="M51 77Q49 34 79 12Q122 11 140 66L82 85Z" fill="#879aca"/><path d="M79 12Q110 18 101 76L140 66Q128 11 79 12" fill="#b6c4e2"/><path d="M14 71L80 81L140 64L179 79Q153 101 102 95Z" fill="#9f503d"/><path d="M54 76L140 62L179 76Q153 97 102 90Z" fill="#e8aa93"/><path d="M74 12Q78 3 87 11" stroke="#342f3d" stroke-width="5" fill="none"/><path d="M76 32l4 9 10 1-8 7 2 10-9-5-9 4 2-10-7-7 10-1Z" fill="#ffedb5"/></svg><b>＋ 选择或拖入彩稿</b><small>单份 PDF · 最大 50 MB</small></button></section><h2>任务记录　<small>'+list.length+' 份彩稿</small></h2>'+list.map(j=>'<button data-id="'+j.id+'" class="task"><span class="ellipsis">'+esc(j.name)+'<br><small>'+j.id.slice(-8)+'</small></span><small>'+j.count+' 页</small><span class="pill">'+j.status+'</span>→</button>').join('')+'</div>'
- on('#drop',()=>$('#file').click());$('#drop').ondragover=e=>e.preventDefault();$('#drop').ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+ if(fromCapspec){
+  const drop=$('#drop')
+  if(drop){drop.querySelector('b').textContent='＋ 前往工作台新建彩稿任务';drop.querySelector('small').textContent='上传与解析在 CapSpec 工作台进行';drop.onclick=()=>toCapspecWorkbench(true)}
+ }else{
+  on('#drop',()=>$('#file').click());$('#drop').ondragover=e=>e.preventDefault();$('#drop').ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+ }
  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>go(b.dataset.id));return
  }
  if(!/^AI-[a-f0-9]{32}$/.test(id))return go('')
@@ -153,6 +200,7 @@ const missing=v=>!String(v??'').trim()||String(v).trim()==='待确认'||/\b(?:X{
 const optional=['packaging','stitching','quality']
 const rows=()=>ed.colors[ed.choice]||ed.manualColors
 const value=path=>path.split('.').reduce((a,k)=>a?.[k],ed)
+function autoColorway(c,rows){return c.swatch||!c.rows.length?c.name:(rows&&rows.length?splitColor(rows[0]).join(' ').trim():'')}
 function splitColor(row){
  const m=row.value.trim().match(/^(.+?)\s+([A-Z0-9]{4})(?:\s+\(.*\))?$/)
  return m&&(!('colorCode' in row)||row.colorCode===m[2])?[m[1],m[2]]:[row.value,row.colorCode||'']
@@ -304,7 +352,7 @@ function panel(){
  }else if(!locked){
  s='<div class="row"><h2>商务补录</h2><small>人工录入</small><button id="demo">填入教学示例</button></div>'+Object.keys(ed.business).map(k=>field('business.'+k)).join('')+'<p class="muted">数量单位 EA / PCS / DOZ。教学示例仅供联调，须核对交期和金额。</p>'+field('colorway')+check('approved','已核对超限尺寸，保留审批提示')+check('checked','已对照原稿复核款式及目标配色')+'<button class="primary" id="lock">确认并生成导入 JSON</button>'
  }else{
- s='<h2>确认稿已锁定</h2><p>'+esc(job.output.order.sourceOrderNo)+' · '+esc(ed.colorway)+'</p><div class="row"><button id="copy" class="primary">复制 JSON</button><a href="'+url()+'/export">下载 JSON</a><a rel="noreferrer" target="_blank" href="'+platform+'">生产平台 ↗</a></div><details><summary>报文与警告（'+job.output.warnings.length+'）</summary><pre>'+esc(JSON.stringify(job.output,null,2))+'</pre></details><h3>实际导入回执 · 人工回填</h3><p>请在平台点击导入并校验，预检不算建单。审核前的 A4 草稿不能用于生产。</p><div class="row"><select id="status">'+['needs_review','imported','duplicate','rejected'].map(k=>'<option>'+k+'</option>').join('')+'</select><input placeholder="批次号" id="batch"><input placeholder="平台订单号" id="order"><button id="receipt">记录回执</button></div><pre>'+esc(JSON.stringify(job.receipt,null,2))+'</pre>'
+ s='<h2>确认稿已锁定</h2><p>'+esc(job.output.order.sourceOrderNo)+' · '+esc(ed.colorway)+'</p><div class="row"><button id="copy" class="primary">复制 JSON</button><a href="'+url()+'/export">下载 JSON</a><a rel="noreferrer" target="_blank" href="'+platform+'">生产平台 ↗</a></div><details><summary>报文与警告（'+job.output.warnings.length+'）</summary><pre>'+esc(JSON.stringify(job.output,null,2))+'</pre></details><h3>实际导入回执 · 人工回填</h3><p>请在平台点击导入并校验，预检不算建单。平台返回 imported 才记为“已导入”，needs_review 只记为“需平台复核”。审核前的 A4 草稿不能用于生产。</p><div class="row"><select id="status">'+['needs_review','imported','duplicate','rejected'].map(k=>'<option>'+k+'</option>').join('')+'</select><input placeholder="批次号" id="batch"><input placeholder="平台订单号" id="order"><button id="receipt">记录回执</button></div><pre>'+esc(JSON.stringify(job.receipt,null,2))+'</pre>'
  }
  container.innerHTML=s;container.scrollTop=0
  $('footer').innerHTML=locked?'<span class="pill">'+job.status+'</span><button id="unlock">解锁修改</button>':'<small id="state">'+(dirty?'修改未保存':'已保存')+'</small><div class="spacer"></div><button id="save">保存修改</button>'+(tab<5?'<button id="continue" class="primary">下一步 →</button>':'')
@@ -326,7 +374,7 @@ function panel(){
  review()}
  })
  container.querySelectorAll('[data-ref]').forEach(el=>el.onclick=e=>{e.preventDefault();locate(el.dataset.ref)})
- container.querySelectorAll('[data-color]').forEach(el=>el.onclick=()=>{ed.choice=+el.dataset.color;ed.colorway=(d.colors[ed.choice].swatch||!d.colors[ed.choice].rows.length)?d.colors[ed.choice].name:ed.colors[ed.choice].length?splitColor(ed.colors[ed.choice][0]).join(' ').trim():'';ed.checked=false;touch();panel();locate(d.colors[ed.choice].ref)})
+ container.querySelectorAll('[data-color]').forEach(el=>el.onclick=()=>{ed.choice=+el.dataset.color;ed.colorway=autoColorway(d.colors[ed.choice],ed.colors[ed.choice]);ed.checked=false;touch();panel();locate(d.colors[ed.choice].ref)})
  container.querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{ed.logos.splice(+el.dataset.remove,1);ed.checked=ed.approved=false;touch();panel()})
  container.querySelectorAll('[data-img],[data-note]').forEach(el=>el.oninput=()=>{const k=el.dataset.img||el.dataset.note;ed.images[k]??={state:'已检测未识别'};ed.images[k][el.dataset.img?'state':'note']=el.value;ed.checked=false;touch()})
  container.querySelectorAll('[data-photo]').forEach(btn=>{
