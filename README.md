@@ -1,4 +1,16 @@
-# NovaCrest 彩稿解析复核台
+# CapSpec｜帽款彩稿智能解析平台（LangHub 轻系统 + 本地后端）
+
+**线上入口（LangHub 轻系统工作台）**：<https://www.langhub.cn/light-systems/ls-f1fec5ed2316a809d6ffd4029047d607/#/workspace>
+
+本项目采用 **LangHub 轻系统 + 本地解析后端** 的混合形态：工作台、注册登记、人工交接与回执留存在 LangHub 私有轻系统内；彩稿解析、五岗协作监控、复核台、锁定与订单 JSON 导出由本机（或授权内网主机）上的 FastAPI 后端 `app.py` + `web/` 完成。
+
+| 层级 | 位置 | 职责 |
+| --- | --- | --- |
+| 平台层 | LangHub 轻系统 `ls-f1fec5ed2316a809d6ffd4029047d607`（PRIVATE） | 固定入口、CapSpec 工作台：新建合成任务、任务列表、任务详情、人工交接与回执登记、只读监控、连接设置（后端根地址） |
+| 解析层 | 本机 `http://127.0.0.1:8732`（`app.py`，仅回环监听） | PDF 解析、字段/配色/Logo/图片证据、五岗协作（mock/manual）、只读监控、复核台、锁定与导出 |
+| 存储层 | 平台轻库 + 本地 `.local/orders/` | 平台侧存任务登记与交接记录；本地存 SQLite、原稿 PDF 与每页证据 JSON，二者通过连接设置关联 |
+
+> 默认断连形态也可用（纯人工交接：登记任务 → 人工粘贴派单与回执 → 导出交接包）；填上后端根地址后接入本机解析与完整复核台，详见 [`deploy/README-langhub.md`](deploy/README-langhub.md)。
 
 把帽子生产彩稿（Tech Pack）PDF 解析成可核对的订单草稿：**上传 → 选页解析 → 对照原稿逐项复核 → 商务补录 → 锁定导出订单 JSON → 人工回填平台回执**。
 
