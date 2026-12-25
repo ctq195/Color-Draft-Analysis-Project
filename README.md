@@ -105,13 +105,7 @@ python -m unittest verify                      # 需要真实样例 PDF 与已�
 - `ui_test.py` / `platform_test.py` 硬编码了 Windows Edge 与线上平台地址，换环境需调整。
 - PyMuPDF 为 AGPL-3.0 或商业许可，闭源分发前需评估许可义务。
 
-## 本次优化记录（2026-12-21）
 
-1. 修复点击无图片色块的原稿配色时目标配色回填空串（`web/app.js` 的 `autoColorway`）。
-2. 修复多行配色块末行被错分给下一组标题而丢弃（`engine.py` 改为按“本标题到下一个同列标题之间”的区间归属）。
-3. `STYLE #: 款号 | 款名` 精确拆分提前到通用标签之前，款号不再吞掉款名。
-4. Logo 位置不再把 `ARTWORK / EXECUTION` 泳道标题当部位；取不到时留空并标记“待确认”，导出层再做一次兜底。
-5. 平台回执 `needs_review` 单独记为“需平台复核”，只有 `imported` 才记为“已导入”。
 6. `GET /jobs/{id}` 对旧任务的补全结果写回数据库（带 `rev` 条件）；锁定/保存时用本次提交的 `edit` 做补全，保证 meta 与导出同源。
 7. 逗号数值增加千分位歧义检测：可能掩盖超限时强制审批并给出告警；`NOVA_MODEL_URL` 支持配置模型服务地址。
 8. 新增 `test_fixes.py` 回归测试；`test_rules.py` 在缺少样例 PDF 时跳过而不是报错；补齐本说明与技术文档。
