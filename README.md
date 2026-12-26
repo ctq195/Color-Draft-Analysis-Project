@@ -68,11 +68,17 @@ NOVA_MODEL_URL=http://127.0.0.1:11549
 ## 目录结构
 
 ```
-app.py           FastAPI 接口：上传/解析任务/复核保存/锁定导出/解锁/回执，SQLite 持久化与安全守卫
+app.py           FastAPI 接口：上传/解析任务/复核保存/锁定导出/解锁/回执，SQLite 持久化与 CORS/CSP/Host 守卫
 engine.py        PDF 证据扫描（文字/图像/矢量/OCR）、字段/配色/Logo 规则解析、可选视觉模型候选合并
 layout.py        版式规则：标签字段、配色色块与表格、图片角色分类
-contract.py      导出契约：单位换算、超限与警告、人工修改留痕、JSON Schema 校验
-web/             零依赖单页应用（index.html / app.js / style.css）
+contract.py      导出契约：单位换算、超限与警告、人工修改留痕、JSON Schema 校验（K1-04 / K1-06）
+integration/     五岗协作与只读监控：orchestrate / monitor / events / receipts / retry（mock / manual / live）
+web/             零依赖单页应用：index.html / app.js / monitor.js / monitor.css / style.css
+deploy/          LangHub 轻系统静态包（langhub-light-system/）与 README-langhub.md 部署说明
+docs/            架构 ADR、边界声明、契约映射、演示脚本、运维与风险登记
+scripts/         合成样例生成与界面截图脚本
+vendor/          联合协议与校验技能（order-contract / artwork-check 等 verify）
+start.ps1        本地启动；start-langhub.ps1 为接入 LangHub 轻系统的启动（跨源白名单 + 嵌入）
 verify.py        真实彩稿目录批量上传/锁定/导出的验收脚本（需要 ../彩稿/*.pdf）
 benchmark.py     3 个真实样例的结构化解析基准
 test_layout.py   合成 PDF 版式单测（7 项）
@@ -80,7 +86,8 @@ test_rules.py    规则单测；依赖 ../彩稿 样例的 6 项在缺少样例�
 test_fixes.py    缺陷回归测试（7 项，合成 PDF）
 ui_test.py       Playwright 界面端到端脚本（需 Windows Edge + 本地服务）
 platform_test.py 线上平台导入联调脚本（需 ids.json 与网络）
-中文技术说明与文件树/技术说明.md   架构、数据流、规则与变更记录
+中文技术说明与文件树/技术说明.md         精简版：架构、数据流、规则与变更记录
+中文技术说明与文件树/中文技术说明与文件树.md  完整版：启动、文件树、字段、接口与排查
 ```
 
 ## 测试
